@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>祝小怡一夜暴富｜喜报</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{ --gold:#f8b500; --deep:#b35c00; --red:#d62828; --ink:#222; }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:"Microsoft Yahei",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, #fff2c7 0%, #fff 50%, #fff 100%),
+        linear-gradient(135deg,#fff4cf 0%, #ffe39b 30%, #ffd26f 60%, #ffca54 100%);
+      overflow-x:hidden;
+    }
+    header{ text-align:center; padding:40px 16px 12px; }
+    .badge{
+      display:inline-block; padding:6px 12px; font-weight:700; color:#fff;
+      background:linear-gradient(90deg,#ff3131,#ff7a00);
+      border-radius:999px; box-shadow:0 6px 16px rgba(214,40,40,.25); letter-spacing:.2em;
+    }
+    h1{ margin:18px 0 6px; font-size: clamp(28px, 6vw, 48px); color:var(--red); text-shadow:0 2px 0 rgba(0,0,0,.06); line-height:1.25; }
+    .editable{ padding:2px 6px; border-radius:8px; outline:none; background:rgba(255,255,255,.6); box-shadow: inset 0 0 0 2px rgba(248,181,0,.25); }
+    .subtitle{ color:#7a5a00; font-weight:600; margin-bottom:16px; }
+    .controls{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:12px 0 24px; }
+    button{
+      padding:10px 16px; border:0; border-radius:10px; cursor:pointer;
+      background:linear-gradient(180deg,#ffe08a,#ffc23d);
+      box-shadow:0 6px 16px rgba(179,92,0,.25); font-weight:700; color:#5a3a00;
+    }
+    button:active{ transform:translateY(1px); }
+    main{ max-width:880px; margin:0 auto; padding:0 16px 60px; }
+    .card{ background:#fff; border-radius:16px; padding:20px; box-shadow:0 10px 30px rgba(0,0,0,.08); border:1px solid rgba(255,193,7,.35); }
+    .news-hd{ display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+    .flag{ width:10px;height:28px;background:var(--red);border-radius:3px; }
+    .news-title{ font-size: clamp(20px, 3.5vw, 28px); color:#111; font-weight:800; }
+    .meta{ color:#666; font-size:14px; margin:2px 0 14px; }
+    .news-p{ line-height:1.85; font-size:16px; color:#333; }
+    .disclaimer{ margin-top:14px; font-size:13px; color:#777; border-top:1px dashed #e9c566; padding-top:10px; }
+    /* 金钱雨 */
+    .money{ position:fixed; top:-40px; font-size:22px; user-select:none; pointer-events:none; animation: fall linear forwards; filter: drop-shadow(0 4px 6px rgba(0,0,0,.15)); }
+    @keyframes fall{ to{ transform: translateY(120vh) rotate(360deg); opacity:.95; } }
+    footer{ text-align:center; color:#7b5e00; font-size:13px; padding:20px 0 40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">喜 报</div>
+    <h1>祝 <span class="editable" contenteditable="true" id="name">小怡</span> 一夜暴富 💰🎉</h1>
+    <div class="subtitle">点名字可直接编辑；祝你财运滚滚、日进斗金！</div>
+    <div class="controls">
+      <button id="playBtn">▶️ 播放BGM《恭喜发财》</button>
+      <button id="moneyBtn">🧧 播放金钱飘落</button>
+      <button id="stopBtn">⏹ 停止特效</button>
+    </div>
+    <!-- 使用你的音频文件名，需与 HTML 同目录 -->
+    <audio id="bgm" src="M500003UPhZx11FcTx.mp3" loop preload="auto"></audio>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="news-hd">
+        <div class="flag"></div>
+        <div class="news-title">【快讯】十元中奖彩票喜中十亿 受益者孙清怡喜提“年度锦鲤”</div>
+      </div>
+      <div class="meta">发布时间：2025年8月4日  来源：综合频道  作者：编辑部</div>
+      <p class="news-p">
+        本台讯，2025年8月4日，市民 <strong>孙清怡</strong> 在刮中国体育彩票面值10元的即开票时，
+        意外中得 <span style="color:var(--red);font-weight:800;">10亿元</span> 大奖。据了解，中奖票系其在下班途中随手购买。
+        业内人士表示，此次巨额奖金创下当地同档彩票历史新高。
+      </p>
+      <p class="news-p">
+        相关部门提醒广大市民，理性购彩、量力而行。金融顾问建议大奖获得者在完善信息保护的前提下，
+        合理规划资产配置，注重长期稳健增值。
+      </p>
+      <div class="disclaimer">※ 以上内容为趣味仿写、用于祝福与娱乐展示，并非真实新闻。</div>
+    </section>
+  </main>
+
+  <footer>愿你我都被好运眷顾，所求皆如愿，所行化坦途。</footer>
+
+  <script>
+    // 播放/暂停 BGM（点击可切换状态）
+    const bgm = document.getElementById('bgm');
+    const playBtn = document.getElementById('playBtn');
+    let playing = false;
+    playBtn.addEventListener('click', async ()=>{
+      try{
+        if(!playing){
+          await bgm.play();
+          playing = true;
+          playBtn.textContent = '⏸ 暂停BGM';
+        }else{
+          bgm.pause();
+          playing = false;
+          playBtn.textContent = '▶️ 播放BGM《恭喜发财》';
+        }
+      }catch(e){
+        alert('无法播放：请确认音频与本页面在同一文件夹，或再次点击按钮重试。');
+      }
+    });
+
+    // 金钱雨
+    let moneyTimer = null;
+    function spawnMoney(){
+      const el = document.createElement('div');
+      el.className = 'money';
+      const list = ['💰','💵','🧧','🪙','💴','💶','💎'];
+      el.textContent = list[Math.floor(Math.random()*list.length)];
+      el.style.left = (Math.random()*100) + 'vw';
+      el.style.animationDuration = (6 + Math.random()*5) + 's';
+      document.body.appendChild(el);
+      setTimeout(()=> el.remove(), 12000);
+    }
+    document.getElementById('moneyBtn').addEventListener('click', ()=>{
+      if(moneyTimer) return;
+      for(let i=0;i<20;i++) setTimeout(spawnMoney, i*120); // 先来一波
+      moneyTimer = setInterval(spawnMoney, 300);
+    });
+    document.getElementById('stopBtn').addEventListener('click', ()=>{
+      if(moneyTimer){ clearInterval(moneyTimer); moneyTimer=null; }
+      document.querySelectorAll('.money').forEach(n=>n.remove());
+    });
+
+    // 回车结束编辑名字
+    const nameSpan = document.getElementById('name');
+    nameSpan.addEventListener('keydown', (e)=>{
+      if(e.key==='Enter'){ e.preventDefault(); nameSpan.blur(); }
+    });
+  </script>
+</body>
+</html>
